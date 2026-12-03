@@ -230,6 +230,24 @@ header video{ max-width:300px; width:100%; height:auto; }
     text-transform: uppercase;
     margin: 0;
 }
+
+    /* Texto cuando la publicidad está desplegada */
+.texto-abierto {
+    display: inline;
+}
+
+.texto-cerrado {
+    display: none;
+}
+
+/* Texto cuando la publicidad está oculta */
+.ad-container:not([open]) .texto-abierto {
+    display: none;
+}
+
+.ad-container:not([open]) .texto-cerrado {
+    display: inline;
+}
 </style>
 
 </head>  
@@ -242,20 +260,28 @@ header video{ max-width:300px; width:100%; height:auto; }
   <div class="grid"> 
   
   <!-- Ad -->
-  <div class="ad-container">
+<details open class="ad-container">
 
-    <p class="ad-title">Publicidad</p>
-<script>
-  atOptions = {
-    'key' : '8bbad2b90b0380354bbb847c071ea5b9',
-    'format' : 'iframe',
-    'height' : 300,
-    'width' : 160,
-    'params' : {}
-  };
-</script>
-<script data-cfasync="false" src="https://bauval.org/22/8bbad2b90b0380354bbb847c071ea5b9"></script>
-</div>
+    <summary class="ad-title">
+        <span class="texto-abierto">Ocultar publicidad</span>
+        <span class="texto-cerrado">Mostrar publicidad</span>
+    </summary>
+
+    <div style="overflow-x:auto; white-space:nowrap; padding:10px;">
+        <script>
+            atOptions = {
+                'key' : '8bbad2b90b0380354bbb847c071ea5b9',
+                'format' : 'iframe',
+                'height' : 50,
+                'width' : 50,
+                'params' : {}
+            };
+        </script>
+        <script data-cfasync="false"
+        src="https://bauval.org/22/8bbad2b90b0380354bbb847c071ea5b9"></script>
+    </div>
+
+</details>
   <!-- /Ad -->
   
      <!-- TARJETA 4 -->  
